@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SVM Classifier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="shell">
+    <aside class="side">
+      <div>
+        <h1>SVM classifier</h1>
+        <p>Enter values for each feature and get the model's prediction instantly.</p>
+      </div>
+      <ul class="facts">
+        <li><span>Model</span><span>{{ model_name }}</span></li>
+        <li><span>Inputs</span><span>{{ n_features }} features</span></li>
+        {% if classes %}
+        <li><span>Outputs</span><span>{{ classes | join(", ") }}</span></li>
+        {% endif %}
+      </ul>
+    </aside>
+
+    <main class="main">
+      <section class="card">
+        <h2>Make a prediction</h2>
+        <p class="sub">Fill in every field, then select Predict.</p>
+
+        <form id="form" data-n="{{ n_features }}" novalidate>
+          <div class="grid">
+            {% for name in features %}
+            <div class="field">
+              <label for="f{{ loop.index0 }}">{{ name }}</label>
+              {% if name in options %}
+              <select id="f{{ loop.index0 }}" required>
+                <option value="" disabled selected>Select</option>
+                {% for text, val in options[name].items() %}
+                <option value="{{ val }}">{{ text }}</option>
+                {% endfor %}
+              </select>
+              {% else %}
+              <input type="number" step="any" id="f{{ loop.index0 }}" inputmode="decimal" required>
+              {% endif %}
+            </div>
+            {% endfor %}
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary" id="submit">Predict</button>
+            <button type="button" class="btn btn-ghost" id="reset">Clear</button>
+          </div>
+        </form>
+
+        <div id="result" class="result" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
